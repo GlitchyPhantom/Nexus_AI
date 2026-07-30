@@ -1,0 +1,201 @@
+/* ═══════════════════════════════════════════════
+   Nexus AI — Global Design System
+   Premium dark-mode theme with glassmorphism
+   ═══════════════════════════════════════════════ */
+
+/* ───────── Reset & Base ───────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Core backgrounds */
+  --bg-primary: #08080d;
+  --bg-secondary: #0e0e15;
+  --bg-tertiary: #14141f;
+
+  /* Surfaces — glassmorphism layers */
+  --surface: rgba(16, 16, 28, 0.65);
+  --surface-hover: rgba(24, 24, 42, 0.7);
+  --surface-elevated: rgba(20, 20, 38, 0.8);
+  --surface-glass: rgba(16, 16, 28, 0.45);
+
+  /* Borders */
+  --border: rgba(139, 92, 246, 0.07);
+  --border-light: rgba(139, 92, 246, 0.14);
+  --border-active: rgba(139, 92, 246, 0.4);
+  --border-subtle: rgba(255, 255, 255, 0.04);
+
+  /* Text */
+  --text: #eeeef2;
+  --text-secondary: #9898b0;
+  --text-muted: #4d4d68;
+  --text-accent: #c4b5fd;
+
+  /* Purple accent palette */
+  --accent: #8b5cf6;
+  --accent-light: #a78bfa;
+  --accent-lighter: #c4b5fd;
+  --accent-dark: #7c3aed;
+  --accent-darker: #6d28d9;
+  --accent-glow: rgba(139, 92, 246, 0.12);
+  --accent-glow-strong: rgba(139, 92, 246, 0.28);
+
+  /* Cyan secondary accent */
+  --cyan: #22d3ee;
+  --cyan-glow: rgba(34, 211, 238, 0.12);
+
+  /* Success / Error */
+  --success: #34d399;
+  --error: #f87171;
+
+  /* Message colors */
+  --user-bg: rgba(139, 92, 246, 0.06);
+  --user-border: rgba(139, 92, 246, 0.14);
+  --ai-bg: rgba(255, 255, 255, 0.018);
+  --ai-border: rgba(255, 255, 255, 0.04);
+
+  /* Input */
+  --input-bg: rgba(14, 14, 22, 0.85);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 24px rgba(139, 92, 246, 0.1);
+  --shadow-glow-strong: 0 0 40px rgba(139, 92, 246, 0.2);
+
+  /* Radii */
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-xs: 8px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Sidebar */
+  --sidebar-width: 280px;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg-primary);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+#root {
+  height: 100%;
+}
+
+/* ───────── Animated Background ───────── */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 600px 400px at 20% 10%, rgba(139, 92, 246, 0.06), transparent),
+    radial-gradient(ellipse 500px 350px at 80% 85%, rgba(34, 211, 238, 0.04), transparent),
+    radial-gradient(ellipse 400px 400px at 50% 50%, rgba(139, 92, 246, 0.03), transparent);
+  animation: bgShift 20s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes bgShift {
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* ───────── Custom Scrollbar ───────── */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.18);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.35);
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.35);
+  color: #fff;
+}
+
+/* ───────── Utility Classes ───────── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ───────── Toast Notifications ───────── */
+.toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-light);
+  color: var(--text);
+  font-size: 0.82rem;
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-lg);
+  animation: toastIn 0.35s var(--transition-spring) forwards;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toast.success { border-color: rgba(52, 211, 153, 0.3); }
+.toast.error { border-color: rgba(248, 113, 113, 0.3); }
+
+.toast-icon {
+  font-size: 1rem;
+}
+
+.toast-exit {
+  animation: toastOut 0.3s ease forwards;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(40px) scale(0.95); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes toastOut {
+  to { opacity: 0; transform: translateX(40px) scale(0.95); }
+}

@@ -1,0 +1,42 @@
+# ===== Dependencies =====
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+
+# ===== Python Virtual Environment =====
+venv/
+.venv/
+env/
+
+# ===== Environment Variables (SECRETS - NEVER COMMIT) =====
+.env
+.env.local
+.env.production
+.env.*.local
+
+# ===== Build Output =====
+frontend/dist/
+
+# ===== Zip / Archive Files =====
+*.zip
+
+# ===== IDE / Editor =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ===== OS Generated =====
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# ===== Logs =====
+*.log
+npm-debug.log*
+
+# ===== Docker (optional local overrides) =====
+docker-compose.override.yml
